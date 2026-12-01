@@ -14,8 +14,9 @@ You can expect an acknowledgement within 7 days. Fixes are released as a new ver
 
 ## Security notes for users
 
-`mcp-token-audit` starts the MCP servers listed in your own client configuration (Claude Desktop, Claude Code, Codex, Gemini CLI, Cursor) in order to read their tool definitions. Those commands run with your user permissions and your environment variables.
+`mcp-token-audit` reads the tool definitions of the MCP servers listed in your own client configuration (Claude Desktop, Claude Code, Codex, Gemini CLI, Cursor):
 
-- Only audit servers you already trust.
-- The tool does not send tool definitions or configuration anywhere; it only counts tokens locally.
-- Do not paste audit output that contains secrets (for example, environment values) into public issues.
+- **Local servers:** it starts the configured command, with your user permissions and your environment variables, and talks to it over stdio.
+- **Remote (HTTP) servers:** it sends MCP requests to the URLs in your configuration.
+
+Only audit servers you already trust. Token counting itself happens locally, and the tool has no other network calls. Do not paste audit output that contains secrets (for example, environment values) into public issues.
